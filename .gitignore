@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+reproduction/
+results/BrakeLab.html
+results/C[0-9]*.csv
+

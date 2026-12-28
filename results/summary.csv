@@ -1,0 +1,4 @@
+policy,n,contacts,brakes,interventions_without_coast_contact,mean_closing_zero_if_clear
+coast,510,324,0,0,10.71692943
+late,510,263,327,6,5.45724008
+early,510,112,339,18,2.5494884

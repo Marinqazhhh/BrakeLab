@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BrakeLab · Braking policy comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#152e43;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;padding:24px;margin:auto}header,.row,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:700;letter-spacing:1px;color:#425870;font-size:13px;border-bottom:1px solid #c9d4db;padding-bottom:12px}strong{color:#006e68}h1{font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:-.7px;margin:20px 0 7px}p{margin:6px 0 14px}small,.sub{color:#526a80;font-size:13px}section{background:white;border:1px solid #dfe5eb;padding:19px 24px;margin-top:16px;border-radius:14px}h2{font-size:18px;margin:0}button,select{border-radius:8px;background:#fff;color:#183851;border:1px solid #bacbd6;padding:8px 12px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#008779}button.on{color:white;background:#154660;border-color:#154660}.keys{justify-content:flex-start;gap:8px;margin:12px 0}#chart{display:block;width:100%;margin:auto}input{width:100%;accent-color:#086958;cursor:pointer}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:9px 5px;border-bottom:1px solid #e6ecf1}th{font-size:13px;color:#587087;font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:700}.scroll{overflow-x:auto}.line{background:#e8f4f3;padding:11px 15px;border-radius:6px;margin-top:14px;color:#164e50;font-size:14px}summary{cursor:pointer;font-weight:bold}footer{margin:18px 4px 24px;color:#536879;font-size:13px}a{color:#006e68}#live{font-size:14px}code{background:#eff3f6} @media(max-width:600px){main{padding:12px}section{padding:12px}td,th{padding:8px 4px}button,select{font-size:13px}header{font-size:11px}#chart{min-width:540px}}
+</style>
+<main><header><span>BrakeLab / Longitudinal braking</span><span id="meta"></span></header>
+<h1>When does earlier braking help?</h1>
+<p id="headline"></p>
+<section><div class="row"><h2>Bumper gap over time</h2><select id="cases" aria-label="Select a configuration"></select></div>
+<div class="keys"><button id="first">Hard stop · avoided contact</button><button id="second">Speed recovery · extra braking</button><button id="control">Constant speed · control</button></div>
+<div id="setup" class="sub"></div>
+<div class="scroll"><svg id="chart" viewBox="0 0 920 255" role="img" aria-label="Bumper clearance by policy. Each curve ends at contact, rest or timeout."></svg></div>
+<input id="time" type="range" min="0" max="120" value="18" aria-label="Replay time in tenths of a second">
+<div class="row" id="live"></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Command (s)</th><th>Brake onset (s)</th><th>Min. gap (m)</th><th>Contact (s)</th><th>Impact Δv (m/s)</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div class="line" id="insight"></div></section>
+<section><h2>All configurations</h2><div class="scroll"><table><thead><tr><th>Policy</th><th>Cases</th><th>Contacts</th><th>Brake onsets</th><th>Braked when coast stayed clear</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="sub" id="limits"></p></section>
+<section><details><summary>How to read the experiment</summary>
+<p>The controller samples time to collision (TTC) while the gap is closing. At the first reading at or below its threshold, it issues a brake command. After the actuator delay, the ego vehicle brakes to a stop.</p>
+<p>The dashed curve is coasting. Circles mark brake onset, squares mark first contact. The table shows final outcomes. Use the slider to inspect the gap at each instant. The chart reconstructs motion between events.</p>
+<p>For the same lead trajectory, compare both thresholds with coasting. A brake onset on a coast-clear configuration counts as an extra intervention. Avoiding contact is only one possible objective.</p>
+</details></section>
+<footer>Idealized one-dimensional simulation with perfect observations. Zero-speed contact counts. No road data or external simulation engine was used.</footer></main>
+<script>
+const data=/*DATA*/, {spec,summary,frames,pairs}=data, $=id=>document.getElementById(id);
+const labels=['Coast','TTC '+spec.thresholds[0]+' s','TTC '+spec.thresholds[1]+' s'], colors=['#64798c','#b74e22','#007970'];
+const kinds={hard:'Hard stop',soft:'Gradual stop',pulse:'Speed recovery',steady:'Steady',static:'Stationary lead'};
+const byKind=(kind,[s,g,l])=>pairs.findIndex(p=>p.kind===kind&&p.speed===s&&p.gap===g&&p.lag===l);
+const examples=[byKind('hard',spec.focus),byKind('pulse',spec.second),byKind('steady',spec.focus)];
+const ids=['first','second','control'];
+const f=x=>x==null?'—':x.toFixed(2);
+$('meta').textContent=pairs.length+' configurations   /   '+frames.length+' runs';
+$('headline').innerHTML='Raising the TTC threshold from '+spec.thresholds.join(' s to ')+' s avoided contact in <strong>'+pairs.filter(p=>p.avoided).length+' configurations</strong>. The reverse occurred in '+pairs.filter(p=>p.early_hit&&!p.late_hit).length+'. Extra interventions changed from '+summary[1].interventions_without_coast_contact+' to '+summary[2].interventions_without_coast_contact+'.';
+$('cases').innerHTML=pairs.map((p,i)=>'<option value="'+i+'">'+p.id+' · '+kinds[p.kind]+' · '+p.gap+' m / '+p.speed+' m/s / '+p.lag+' s</option>').join('');
+const row=(i,arr)=>'<tr><td style="color:'+colors[i]+'">'+labels[i]+'</td>'+arr.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+$('summary').innerHTML=summary.map((s,i)=>row(i,[s.n,s.contacts,s.brakes,i?s.interventions_without_coast_contact:'—'])).join('');
+$('limits').textContent='Horizon: '+spec.horizon+' s. Each policy sees the same lead trajectory. Some controls are identical across lag settings. Counts describe the chosen grid and cannot estimate real-world crash rates.';
+let active=[],X;
+function at(frame,t){
+ const [r,h]=frame;if(t>r.t_end+1e-7)return null;
+ let j=1;while(j<h.length-1&&h[j][0]<t)j++;
+ const a=h[j-1],b=h[j],z=t-a[0],d=b[0]-a[0];
+ return Math.max(0,a[5]+(a[4]-a[3])*z+((b[4]-a[4])-(b[3]-a[3]))*z*z/(2*d));
+}
+function update(){
+ const t=+$('time').value/10;
+ $('marker').setAttribute('x1',X(t));$('marker').setAttribute('x2',X(t));
+ $('live').innerHTML='<b>t = '+t.toFixed(1)+' s</b>'+active.map((a,i)=>{const g=at(a,t);return '<span style="color:'+colors[i]+'">'+labels[i]+'   '+(g==null?(a[0].contact?'Contact':'Stopped'):f(g)+' m')+'</span>'}).join('');
+}
+function choose(n){
+ const p=pairs[n];$('cases').value=n;active=frames.slice(n*3,n*3+3);ids.forEach((id,i)=>{$(id).className=n===examples[i]?'on':''});
+ $('setup').textContent=p.id+'   '+kinds[p.kind]+'   /   Ego speed '+p.speed+' m/s   /   Gap '+p.gap+' m   /   Lag '+p.lag+' s   /   Braking '+p.brake+' m/s²   /   Sample '+spec.sample+' s';
+ $('metrics').innerHTML=active.map(([r],i)=>row(i,[r.trigger,r.brake_on,r.min_gap,r.contact?r.t_end:null,r.closing_hit].map(f))).join('');
+ const early=active[2][0],late=active[1][0];
+ $('insight').textContent=p.avoided?'Earlier braking prevented contact. Minimum clearance was '+f(early.min_gap)+' m.':p.early_extra?'Coasting left '+f(active[0][0].min_gap)+' m. The TTC trigger cannot anticipate speed recovery.':p.early_hit?'Both thresholds resulted in contact. Compare the relative speeds at impact.':p.kind==='steady'?'The vehicles travel at the same speed. All curves overlap.':'Compare the command and onset times. A dash indicates no event.';
+ const T=Math.ceil(Math.max(...active.map(a=>a[0].t_end))-1e-8)||1;
+ const top=Math.max(10,Math.ceil(Math.max(...active.flatMap(a=>a[1].map(e=>e[5])))/10)*10);
+ X=t=>58+t/T*832;const Y=g=>216-191*g/top;
+ let svg='<g font-size="13" fill="#435b71"><text x="12" y="16">m</text><text x="902" y="240">s</text>';
+ for(let k=0;k<=4;k++){let y=Y(k*top/4);svg+='<path d="M58 '+y+'h832" stroke="#d7e2ea"/><text x="47" y="'+(y+5)+'" text-anchor="end">'+k*top/4+'</text>'}
+ for(let k=0;k<=T;k+=Math.ceil(T/8))svg+='<text x="'+X(k)+'" y="240" text-anchor="middle">'+k+'</text>';
+ active.forEach(([r,h],i)=>{
+ let points=[];for(let k=0;k<=300;k++){let t=r.t_end*k/300;points.push(X(t)+','+Y(at([r,h],t)))}
+ svg+='<polyline stroke="'+colors[i]+'" stroke-width="3" '+(i===0?'stroke-dasharray="6 5"':'')+' fill="none" points="'+points.join(' ')+'"/>';
+ if(r.brake_on!=null)svg+='<circle cx="'+X(r.brake_on)+'" cy="'+Y(at([r,h],r.brake_on))+'" r="5" stroke="white" fill="'+colors[i]+'"><title>Brake onset</title></circle>';
+ if(r.contact)svg+='<rect x="'+(X(r.t_end)-4)+'" y="212" width="8" height="8" fill="'+colors[i]+'"/>'
+ });
+ $('chart').innerHTML=svg+'<line id="marker" y1="20" y2="218" stroke="#203c51" stroke-dasharray="2 4"/></g>';
+ $('time').max=T*10;$('time').value=Math.min(18,T*10);update()
+}
+ids.forEach((id,i)=>{$(id).disabled=examples[i]<0;$(id).onclick=()=>choose(examples[i])});
+$('time').oninput=update;$('cases').onchange=e=>choose(+e.target.value);choose(Math.max(0,examples[0]));
+</script></html>
