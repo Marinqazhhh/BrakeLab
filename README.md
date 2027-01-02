@@ -44,6 +44,15 @@ Increasing the threshold prevented contact in **151 matched configurations**. No
 
 The default IDs follow the order of [grid.json](grid.json). After a grid change, look up each configuration again in the paired table.
 
+## OpenSCENARIO reproductions
+
+These two cut-in studies run in esmini, separately from the Python sweep above.
+
+- [BMW / openMSL cut-in](reproductions/alks.md) — Check the 9.10 s lane-change trigger using bumper clearance.
+- [Braking headway](reproductions/headway.md) — Explain why later contact coincided with a larger speed difference.
+
+[Replay both studies](reproductions/README.md) · [Measured events](reproductions/events.csv)
+
 ## Code and scope
 
 - [model.py](model.py) implements the controller, motion updates and within-step contact detection.

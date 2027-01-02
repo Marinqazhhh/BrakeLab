@@ -1,0 +1,4 @@
+case,brake_headway_s,cut_in_s,brake_s,contact_s,ego_mps,other_mps,closing_mps,end_s
+bmw,,9.10,,,,,,21.85
+base,0.7,6.24,7.74,12.44,30.00,17.20,12.80,21.74
+brake11,1.1,6.24,9.75,15.28,30.00,13.88,16.12,23.75

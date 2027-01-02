@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="482" viewBox="0 0 930 482" role="img" aria-labelledby="title desc">
+<title id="title">Closing speed up to first contact</title>
+<desc id="desc">The 0.7 second run reaches 12.80 metres per second at 12.44 seconds. The 1.1 second run reaches 16.12 at 15.28 seconds. Both curves end at first contact.</desc>
+<rect width="930" height="482" fill="#f7fafc" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142e46">
+<text x="34" y="44" font-weight="700" font-size="26" fill="#142e46" text-anchor="start">Closing speed up to first contact</text>
+<text x="34" y="73" font-weight="400" font-size="17" fill="#42586c" text-anchor="start">Ego speed minus overtaker speed (m/s)</text>
+<line x1="540" y1="64" x2="570" y2="64" stroke="#006d77" stroke-width="4" />
+<text x="578" y="69" font-weight="600" font-size="16" fill="#006d77" text-anchor="start">0.7 s headway</text>
+<line x1="722" y1="64" x2="752" y2="64" stroke="#a64719" stroke-width="4" stroke-dasharray="8 4"/>
+<text x="760" y="69" font-weight="600" font-size="16" fill="#a64719" text-anchor="start">1.1 s headway</text>
+<line x1="82" y1="390" x2="832" y2="390" stroke="#d9e3eb" stroke-width="1" />
+<text x="64" y="395" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">-5</text>
+<line x1="82" y1="340" x2="832" y2="340" stroke="#8fa6b6" stroke-width="1" />
+<text x="64" y="345" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">0</text>
+<line x1="82" y1="290" x2="832" y2="290" stroke="#d9e3eb" stroke-width="1" />
+<text x="64" y="295" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">5</text>
+<line x1="82" y1="240" x2="832" y2="240" stroke="#d9e3eb" stroke-width="1" />
+<text x="64" y="245" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">10</text>
+<line x1="82" y1="190" x2="832" y2="190" stroke="#d9e3eb" stroke-width="1" />
+<text x="64" y="195" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">15</text>
+<line x1="82" y1="140" x2="832" y2="140" stroke="#d9e3eb" stroke-width="1" />
+<text x="64" y="145" font-weight="400" font-size="15" fill="#42586c" text-anchor="end">20</text>
+<line x1="82" y1="410" x2="82" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="82" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">6</text>
+<line x1="232" y1="410" x2="232" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="232" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">8</text>
+<line x1="382" y1="410" x2="382" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="382" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">10</text>
+<line x1="532" y1="410" x2="532" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="532" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">12</text>
+<line x1="682" y1="410" x2="682" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="682" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">14</text>
+<line x1="832" y1="410" x2="832" y2="416" stroke="#92a7b6" stroke-width="1" />
+<text x="832" y="438" font-weight="400" font-size="15" fill="#42586c" text-anchor="middle">16</text>
+<text x="458" y="466" font-weight="400" font-size="16" fill="#42586c" text-anchor="middle">Simulation time (s)</text>
+<polyline points="100.00,400.00 212.50,400.00 565.00,212.00" stroke="#006d77" fill="none" stroke-linejoin="round" stroke-width="4" />
+<circle cx="212.50" cy="400.00" fill="#006d77" stroke="#f7fafc" stroke-width="2" r="6"/>
+<circle cx="565.00" cy="212.00" fill="#006d77" stroke="#f7fafc" stroke-width="2" r="6"/>
+<text x="565" y="175" font-weight="700" font-size="20" fill="#006d77" text-anchor="middle">12.80 m/s</text>
+<text x="565" y="197" font-weight="500" font-size="15" fill="#006d77" text-anchor="middle">12.44 s</text>
+<text x="213" y="380" font-weight="700" font-size="15" fill="#006d77" text-anchor="end">7.74 s</text>
+<polyline points="100.00,400.00 363.25,400.00 778.00,178.80" stroke="#a64719" fill="none" stroke-linejoin="round" stroke-width="4" stroke-dasharray="9 5"/>
+<circle cx="363.25" cy="400.00" fill="#a64719" stroke="#f7fafc" stroke-width="2" r="6"/>
+<circle cx="778.00" cy="178.80" fill="#a64719" stroke="#f7fafc" stroke-width="2" r="6"/>
+<text x="778" y="142" font-weight="700" font-size="20" fill="#a64719" text-anchor="middle">16.12 m/s</text>
+<text x="778" y="164" font-weight="500" font-size="15" fill="#a64719" text-anchor="middle">15.28 s</text>
+<text x="363" y="380" font-weight="700" font-size="15" fill="#a64719" text-anchor="end">9.75 s</text>
+<text x="610" y="392" font-weight="400" font-size="14" fill="#42586c" text-anchor="start">Dots mark braking and first contact</text>
+</g>
+</svg>
